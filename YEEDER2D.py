@@ -26,7 +26,7 @@ class YEEDER2D:
         
         # Now implement the diagonals for the y operators - 
         # the main diagonal and the one at distance N
-        self.second_diags_y = np.ones(M)
+        self.second_diags_y = np.ones(M - Nx)
 
         # Work on the diagonals containing the phase x-factor
         self.phase_diags_x = np.zeros(M)
@@ -41,7 +41,7 @@ class YEEDER2D:
 
         # Create the required lists and differential operators for Ey
         self.diagonals_e_y = [self.main_diags, self.second_diags_y, self.phase_diags_y]
-        self.Diff_e_y = diags(self.diagonals_e_y, [0, Ny, -(M - Nx)]) / dy
+        self.Diff_e_y = diags(self.diagonals_e_y, [0, Nx, -(M - Nx)]) / dy
 
         # Create the required arrays and diff operators for Hx 
         self.Diff_h_x = (-1) * self.Diff_e_x.conj().T
